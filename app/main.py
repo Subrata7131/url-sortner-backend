@@ -16,7 +16,7 @@ load_dotenv()
 
 
 def normalize_and_validate_url(url: str) -> str | None:
-    """Adds http:// if missing using urllib and returns the valid URL, or None if invalid."""
+    
     url = url.strip()
     if not url:
         return None
