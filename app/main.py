@@ -16,7 +16,7 @@ load_dotenv()
 
 
 def normalize_and_validate_url(url: str) -> str | None:
-    """Adds http:// if missing using urllib and returns the valid URL, or None if invalid."""
+
     url = url.strip()
     if not url:
         return None
@@ -76,7 +76,7 @@ def make_short_url(url:str):
         if not backend_url:
             raise HTTPException(status_code=500, detail='backend url missing')
         
-        res = url_db.find_one({"url":url})
+        res = url_db.find_one({"url":valid_url})
 
         if res:
             res['short_url'] = backend_url + "/"+ res["short_url"]
@@ -84,7 +84,7 @@ def make_short_url(url:str):
 
         short_url ={
             "_id":str(ObjectId()),
-            'url':url,
+            'url':valid_url,
             'short_url':generate_secure_code(),
         }
 
